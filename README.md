@@ -54,6 +54,3 @@ Customers can browse available services, schedule appointments and manage their 
 7. Start the application using `python manage.py runserver`.
 8. Access the application at http://127.0.0.1:8000/.
 
-## Academic Project
-
-Developed as part of the Full Stack Development and Database Management System coursework, demonstrating web application development, database integration and management, and version control.
