@@ -1,0 +1,230 @@
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% block title %}Book a Service | HOMEFIX{% endblock %}
+
+{% block content %}
+
+<section class="page-banner page-banner--checkout">
+    <div class="container">
+        <h1>Book a Service</h1>
+        <p>Tell us what you need and choose your preferred schedule.</p>
+    </div>
+</section>
+
+<section class="section section--checkout">
+    <div class="container checkout-container">
+
+        <form method="POST" class="main-form checkout-form" id="bookingForm" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <template id="booking-service-catalog">
+                {% for service in form.service.field.queryset %}
+                    <span data-service-id="{{ service.service_id }}"
+                          data-name="{{ service.name }}"
+                          data-category="{{ service.category.name }}"
+                          data-price="{{ service.price|floatformat:2 }}"
+                          data-duration="{{ service.duration }}"
+                          {% if service.image %}data-image="{{ service.image.url }}"{% endif %}></span>
+                {% endfor %}
+            </template>
+
+            <div class="checkout-grid">
+
+                <div class="checkout-form-column">
+
+                    {{ form.non_field_errors }}
+
+                    <section class="checkout-section">
+                        <header class="checkout-section__head">
+                            <span class="checkout-section__number">01</span>
+                            <h2>Service</h2>
+                        </header>
+
+                        <div class="form-group form-field">
+                            <label for="{{ form.service.service_id_for_label }}">Select Service</label>
+                            {{ form.service }}
+                            {{ form.service.errors }}
+                            <small class="help-text">The estimated price updates as soon as you choose a service.</small>
+                        </div>
+                    </section>
+
+                    <section class="checkout-section">
+                        <header class="checkout-section__head">
+                            <span class="checkout-section__number">02</span>
+                            <h2>Schedule</h2>
+                        </header>
+
+                        <div class="form-row">
+                            <div class="form-group form-field">
+                                <label for="{{ form.booking_date.id_for_label }}">Preferred Date</label>
+                                {{ form.booking_date }}
+                                {{ form.booking_date.errors }}
+                            </div>
+
+                            <div class="form-group form-field">
+                                <fieldset class="slot-fieldset{% if form.booking_time.errors %} slot-fieldset--error{% endif %}">
+                                    <legend>Preferred Time</legend>
+                                    <p class="help-text slot-fieldset__help" id="slot-help-{{ form.booking_time.auto_id }}">Choose a preferred appointment start time. Availability is confirmed by our team. Select a date first to disable elapsed times for today.</p>
+                                    <div class="slot-picker" role="radiogroup" aria-label="Preferred appointment start time" aria-describedby="slot-help-{{ form.booking_time.auto_id }}">
+                                        <div class="slot-group">
+                                            <p class="slot-group__title">Morning</p>
+                                            <div class="slot-group__options">
+                                                {% for radio in form.booking_time %}
+                                                    {% if radio.data.value == "09:00" or radio.data.value == "10:00" or radio.data.value == "11:00" %}
+                                                        <div class="slot-option">{{ radio.tag }}<label for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label></div>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                        <div class="slot-group">
+                                            <p class="slot-group__title">Afternoon</p>
+                                            <div class="slot-group__options">
+                                                {% for radio in form.booking_time %}
+                                                    {% if radio.data.value == "12:00" or radio.data.value == "13:00" or radio.data.value == "14:00" or radio.data.value == "15:00" or radio.data.value == "16:00" %}
+                                                        <div class="slot-option">{{ radio.tag }}<label for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label></div>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                        <div class="slot-group">
+                                            <p class="slot-group__title">Evening</p>
+                                            <div class="slot-group__options">
+                                                {% for radio in form.booking_time %}
+                                                    {% if radio.data.value == "17:00" or radio.data.value == "18:00" %}
+                                                        <div class="slot-option">{{ radio.tag }}<label for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label></div>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                        {% with ot=form.original_booking_time %}
+                                        {% if ot and ot != "09:00" and ot != "10:00" and ot != "11:00" and ot != "12:00" and ot != "13:00" and ot != "14:00" and ot != "15:00" and ot != "16:00" and ot != "17:00" and ot != "18:00" %}
+                                        <div class="slot-group slot-group--legacy">
+                                            <p class="slot-group__title">Original time</p>
+                                            <div class="slot-group__options">
+                                                {% for radio in form.booking_time %}
+                                                    {% if radio.data.value == ot %}
+                                                        <div class="slot-option">{{ radio.tag }}<label for="{{ radio.id_for_label }}">{{ radio.choice_label }} (existing)</label></div>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                        {% endwith %}
+                                    </div>
+                                    {% if form.booking_time.help_text %}<small class="help-text" id="hint_booking_time">{{ form.booking_time.help_text }}</small>{% endif %}
+                                    {{ form.booking_time.errors }}
+                                </fieldset>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="checkout-section">
+                        <header class="checkout-section__head">
+                            <span class="checkout-section__number">03</span>
+                            <h2>Service Details</h2>
+                        </header>
+
+                        <div class="form-group form-field">
+                            <label for="{{ form.phone.id_for_label }}">Contact Number</label>
+                            {{ form.phone }}
+                            {{ form.phone.errors }}
+                            <small class="help-text">Use a number our team can reach on the day of service.</small>
+                        </div>
+
+                        <div class="form-group form-field">
+                            <label for="{{ form.address.id_for_label }}">Service Address</label>
+                            {{ form.address }}
+                            {{ form.address.errors }}
+                        </div>
+
+                        <div class="form-group form-field">
+                            <label for="{{ form.description.id_for_label }}">
+                                Additional Details
+                            </label>
+                            {{ form.description }}
+                            {{ form.description.errors }}
+                            <small class="help-text">
+                                Describe the issue or any special requirements.
+                            </small>
+                        </div>
+
+                        <div class="form-group form-field upload-field">
+                            <label for="{{ form.document.id_for_label }}">Upload Supporting Document</label>
+                            <div class="upload-region">
+                                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                                    <path d="M12 16V5m0 0L8.5 8.5M12 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                {{ form.document }}
+                            </div>
+                            {{ form.document.errors }}
+                            <small class="help-text">Optional. Images or PDFs up to the allowed upload size.</small>
+                        </div>
+                    </section>
+
+                    <div class="form-note">
+                        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                            <circle cx="10" cy="10" r="7.3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                            <path d="M10 9v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                            <circle cx="10" cy="6.3" r="0.9" fill="currentColor"/>
+                        </svg>
+                        <span><strong>Before submitting:</strong> Check your service, date, time and contact details.</span>
+                    </div>
+
+                    <a href="{% url 'djangoapp:services' %}" class="back-link">
+                        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                            <path d="M13 8H4m3.5-3.5L4 8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Back to Services
+                    </a>
+                </div>
+
+                <aside class="checkout-summary" aria-label="Booking summary">
+                    <div class="checkout-summary__head">
+                        <h2>Booking Summary</h2>
+                    </div>
+
+                    <div class="checkout-summary__service">
+                        <div class="checkout-summary__image">
+                            <img id="summaryServiceImage" src="" alt="" hidden>
+                            <svg id="summaryImagePlaceholder" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+                                <path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5.5 10.3V20h13v-9.7M9.5 20v-5.5h5V20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="checkout-summary__service-copy">
+                            <span class="checkout-summary__category" id="summaryServiceCategory">&mdash;</span>
+                            <h3 id="summaryServiceName">Select a service</h3>
+                            <p id="summaryServiceDuration">&mdash;</p>
+                        </div>
+                    </div>
+
+                    <dl class="checkout-summary__facts">
+                        <div>
+                            <dt>Preferred Date</dt>
+                            <dd id="summaryBookingDate">&mdash;</dd>
+                        </div>
+                        <div>
+                            <dt>Preferred Time</dt>
+                            <dd id="summaryBookingTime">&mdash;</dd>
+                        </div>
+                    </dl>
+
+                    <div class="checkout-summary__total" aria-live="polite">
+                        <span>Estimated service price</span>
+                        <strong id="summaryServicePrice">Select a service to view its price.</strong>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full checkout-submit">
+                        Confirm Booking
+                    </button>
+                </aside>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script src="{% static 'djangoapp/js/booking-checkout.js' %}" defer></script>
+
+{% endblock %}

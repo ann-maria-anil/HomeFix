@@ -1,0 +1,72 @@
+{% with section=account_section|default:request.resolver_match.url_name %}
+{% with display_name=user.get_full_name|default:user.username %}
+<div class="hf-account-identity">
+    <span class="hf-avatar{% if not user.profile_picture %} hf-avatar--initials{% endif %}"
+          {% if not user.profile_picture %}role="img" aria-label="{{ display_name }}"{% endif %}>
+        {% if user.profile_picture %}
+            <img src="{{ user.profile_picture.url }}"
+                 alt="Profile photograph for {{ display_name }}"
+                 class="hf-avatar__image">
+        {% else %}
+            <span class="hf-avatar__text" aria-hidden="true">
+                {% if user.first_name %}{{ user.first_name|first|upper }}{% else %}{{ user.username|first|upper }}{% endif %}{% if user.last_name %}{{ user.last_name|first|upper }}{% endif %}
+            </span>
+        {% endif %}
+    </span>
+
+    <span class="hf-account-identity__text">
+        <strong class="hf-account-identity__name">{{ display_name }}</strong>
+        <span class="hf-account-identity__label">Customer account</span>
+    </span>
+</div>
+
+<nav class="hf-account-nav" aria-label="Customer account navigation">
+
+    <a href="{% url 'djangoapp:dashboard' %}"
+       class="hf-account-nav__link{% if section == 'dashboard' %} is-active{% endif %}"
+       {% if section == 'dashboard' %}aria-current="page"{% endif %}>
+        <svg class="hf-account-nav__icon" viewBox="0 0 20 20" width="18" height="18"
+             fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="5.5" height="5.5" rx="1"/>
+            <rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/>
+            <rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/>
+            <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/>
+        </svg>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="{% url 'djangoapp:my_bookings' %}"
+       class="hf-account-nav__link{% if section == 'my_bookings' %} is-active{% endif %}"
+       {% if section == 'my_bookings' %}aria-current="page"{% endif %}>
+        <svg class="hf-account-nav__icon" viewBox="0 0 20 20" width="18" height="18"
+             fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4.5" width="14" height="12.5" rx="2"/>
+            <path d="M3 8.5h14M7 3v3M13 3v3"/>
+            <path d="m7.5 13 2 2 3.5-4"/>
+        </svg>
+        <span>My Bookings</span>
+    </a>
+
+    <a href="{% url 'djangoapp:profile' %}"
+       class="hf-account-nav__link{% if section == 'profile' %} is-active{% endif %}"
+       {% if section == 'profile' %}aria-current="page"{% endif %}>
+        <svg class="hf-account-nav__icon" viewBox="0 0 20 20" width="18" height="18"
+             fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="7" r="3.2"/>
+            <path d="M4.5 16.5c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5"/>
+        </svg>
+        <span>My Profile</span>
+    </a>
+</nav>
+
+<details class="hf-account-session" id="hf-account-session-info">
+    <summary>Session &amp; Cookie Info</summary>
+    <div class="hf-account-session__body">
+        {% include 'djangoapp/includes/account_session_info.html' %}
+    </div>
+</details>
+{% endwith %}
+{% endwith %}

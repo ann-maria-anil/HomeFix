@@ -1,0 +1,73 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+
+# SQLite database
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.sql
+*.dump
+*.bak
+backups/
+private/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Ignore uploads everywhere except public images in the catalogue directory.
+# Git must be allowed to enter each parent before it can unignore image files.
+media/
+!/djangosite/media/
+/djangosite/media/*
+!/djangosite/media/services/
+/djangosite/media/services/**
+!/djangosite/media/services/**/
+!/djangosite/media/services/**/*.[jJ][pP][gG]
+!/djangosite/media/services/**/*.[jJ][pP][eE][gG]
+!/djangosite/media/services/**/*.[pP][nN][gG]
+!/djangosite/media/services/**/*.[wW][eE][bB][pP]
+!/djangosite/media/services/**/*.[gG][iI][fF]
+!/djangosite/media/services/**/*.[bB][mM][pP]
+!/djangosite/media/services/**/*.[tT][iI][fF]
+!/djangosite/media/services/**/*.[tT][iI][fF][fF]
+!/djangosite/media/services/**/*.[aA][vV][iI][fF]
+
+# Generated static files
+staticfiles/
+
+# Editor files
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+*.log.*
+*.tmp
+*.temp
+*.swp
+*~
+
+# System files
+Thumbs.db
+.DS_Store

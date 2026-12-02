@@ -1,0 +1,172 @@
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% block title %}HOMEFIX | Your Home. Our Priority.{% endblock %}
+
+{% block content %}
+
+<!-- 02 · HERO — full-bleed photographic composition -->
+<section class="hero">
+    <div class="hero-frame">
+        <div class="hero-media">
+            <img src="{% static 'djangoapp/images/hero-living-room.jpg' %}"
+                 alt="Warm contemporary living room with a beige sofa, wooden table, plants and natural daylight"
+                 fetchpriority="high">
+        </div>
+
+        <div class="container hero-inner">
+            <div class="hero-panel">
+                <h1 class="hero-title">
+                    Your Home.<br>
+                    <span class="hero-title-accent">Our Priority.
+                        <svg class="hero-underline" viewBox="0 0 320 22" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M4 13C68 3 148 3 210 8c45 4 78 9 106 4" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                </h1>
+
+                <p class="hero-description">
+                    Professional home services to keep your home running smoothly.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{% url 'djangoapp:services' %}" class="hero-primary">
+                        Explore Services
+                        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 03 · OUR SERVICES — V2 category carousel, same data and URLs -->
+<section class="section services-section" id="services">
+    <div class="container">
+        <div class="section-head-row">
+            <div class="section-heading">
+                <h2>Everything Your Home Needs</h2>
+                <p>Explore essential services for every part of your home.</p>
+            </div>
+            <a href="{% url 'djangoapp:services' %}" class="view-all-link">
+                View All Services
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <div class="category-carousel" data-category-carousel aria-roledescription="carousel" aria-label="Service categories">
+        <div class="category-carousel__viewport" tabindex="0" aria-label="Service category carousel. Use left and right arrow keys to browse.">
+            <div class="category-carousel__track">
+                {% for category in categories %}
+                {% with category_image=category.services.all|first %}
+                <div class="category-card-wrapper {% if forloop.first %}is-active{% elif forloop.counter == 2 %}is-next{% elif forloop.last %}is-prev{% endif %}" data-category-card>
+                    <a class="category-card category-explore" href="{% url 'djangoapp:services' %}?category={{ category.pk|urlencode }}"
+                       aria-label="Browse {{ category.name }} services" draggable="false">
+                        <div class="category-card__media" aria-hidden="true">
+                            {% if category_image and category_image.image %}
+                            <img src="{{ category_image.image.url }}" alt="" aria-hidden="true" loading="lazy" draggable="false">
+                            {% endif %}
+                        </div>
+                        <div class="category-card__body">
+                            <div class="category-card__heading">
+                                <h3>{{ category.name }}</h3>
+                                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 8h9m-4-4 4 4-4 4"/>
+                                </svg>
+                            </div>
+                            <p>{{ category.description }}</p>
+                        </div>
+                    </a>
+                </div>
+                {% endwith %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="category-carousel__arrows">
+            <button type="button" class="carousel-arrow carousel-arrow--prev" data-carousel-prev aria-label="Previous category">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 8H3M7.5 4.5 3 8l4.5 3.5"/>
+                </svg>
+            </button>
+            <button type="button" class="carousel-arrow carousel-arrow--next" data-carousel-next aria-label="Next category">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 8h10M8.5 4.5 13 8l-4.5 3.5"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="category-carousel__footer">
+            <div class="carousel-dots" role="group" aria-label="Choose a service category">
+                {% for category in categories %}
+                <button type="button" class="carousel-dot" data-carousel-dot="{{ forloop.counter0 }}" aria-label="Show {{ category.name }}">
+                    <span class="carousel-dot__visual" aria-hidden="true"></span>
+                </button>
+                {% endfor %}
+            </div>
+            <button type="button" class="carousel-toggle" data-carousel-toggle aria-label="Pause carousel" aria-pressed="false">
+                <svg class="carousel-toggle__pause" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                    <rect x="3" y="2" width="3" height="12" rx="1" fill="currentColor"/>
+                    <rect x="10" y="2" width="3" height="12" rx="1" fill="currentColor"/>
+                </svg>
+                <svg class="carousel-toggle__play" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                    <path d="M4 2.5 13 8l-9 5.5Z" fill="currentColor"/>
+                </svg>
+            </button>
+            <p class="sr-only carousel-announcement" aria-live="polite" aria-atomic="true" data-carousel-announcement></p>
+        </div>
+    </div>
+</section>
+
+<script src="{% static 'djangoapp/js/home-carousel.js' %}?v=category-links"></script>
+
+<!-- 05 · WHY HOMEFIX -->
+<section class="section why-section">
+    <div class="container why-layout">
+        <figure class="why-photograph">
+            <img src="{% static 'djangoapp/images/testimonial-interior.jpg' %}"
+                 alt="Well-maintained home interior with warm natural finishes">
+        </figure>
+
+        <div class="why-editorial">
+            <div class="why-copy">
+                <h2>A Better Way to Care for Your Home</h2>
+                <p>Skilled professionals, transparent pricing, and a commitment to quality.</p>
+            </div>
+
+            <div class="why-benefits">
+                <div class="why-benefit">
+                    <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M16 3 6 7v8c0 6 4 11 10 14 6-3 10-8 10-14V7Z"/>
+                        <path d="m12 16 3 3 5-6"/>
+                    </svg>
+                    <h3>Trusted Professionals</h3>
+                    <p>Verified and experienced experts.</p>
+                </div>
+                <div class="why-benefit">
+                    <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 9h17v14H5zM22 13h4l2 3v7h-6Z"/>
+                        <circle cx="11" cy="21" r="2.2"/>
+                        <path d="M5 9V6h12v3"/>
+                    </svg>
+                    <h3>Transparent Pricing</h3>
+                    <p>No hidden costs.</p>
+                </div>
+                <div class="why-benefit">
+                    <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M16 27S5 20.5 5 12.5A6 6 0 0 1 16 10a6 6 0 0 1 11 2.5C27 20.5 16 27 16 27Z"/>
+                    </svg>
+                    <h3>Customer First</h3>
+                    <p>Your satisfaction matters.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

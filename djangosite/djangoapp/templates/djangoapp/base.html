@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#481F20">
+    <meta name="description" content="HOMEFIX — professional home services to keep your home running smoothly.">
+
+    <title>HOMEFIX</title>
+
+    <link rel="stylesheet" href="{% static 'djangoapp/css/style.css' %}?v=traceability-1">
+    <link rel="stylesheet" href="{% static 'djangoapp/css/design-v2.css' %}?v=worker-assignment">
+    <link rel="stylesheet" href="{% static 'djangoapp/css/refinements.css' %}?v=3">
+
+    <script src="{% static 'djangoapp/js/script.js' %}?v=booking-refinement" defer></script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header">
+    <div class="container header-inner">
+
+        <a href="{% url 'djangoapp:home' %}" class="brand" aria-label="HOMEFIX home">
+            <svg class="brand-icon" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 15 16 5l12 10"/>
+                <path d="M8 14v13h16V14"/>
+                <path d="M13 27v-8h6v8"/>
+            </svg>
+            <span class="brand-name">HOME<span>FIX</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" type="button"
+                aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">
+            <span class="menu-toggle__icon" aria-hidden="true"></span>
+        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+            <div class="primary-nav">
+                <a href="{% url 'djangoapp:home' %}"{% if request.path == '/' %} class="active" aria-current="page"{% endif %}>Home</a>
+                <a href="{% url 'djangoapp:services' %}"{% if '/services/' in request.path %} class="active" aria-current="{% if request.path == '/services/' %}page{% else %}location{% endif %}"{% endif %}>Services</a>
+                <a href="{% url 'djangoapp:about' %}"{% if request.path == '/about/' %} class="active" aria-current="page"{% endif %}>About</a>
+                <a href="{% url 'djangoapp:contact' %}"{% if request.path == '/contact/' %} class="active" aria-current="page"{% endif %}>Contact</a>
+            </div>
+
+            <div class="header-actions">
+                {% if user.is_authenticated %}
+                    {% if user.role == 'admin' or user.is_superuser %}
+                        <a href="{% url 'djangoapp:admin_dashboard' %}" class="header-auth-link">Admin</a>
+                    {% else %}
+                        <a href="{% url 'djangoapp:dashboard' %}" class="header-auth-link">My Account</a>
+                    {% endif %}
+                    <form method="POST" action="{% url 'djangoapp:logout' %}" class="header-logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="header-auth-link">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'djangoapp:login' %}" class="header-auth-link">Login</a>
+                    <a href="{% url 'djangoapp:signup' %}" class="header-auth-link header-signup">Sign Up</a>
+                {% endif %}
+
+                <a href="{% url 'djangoapp:book_service' %}" class="header-book">
+                    Book a Service
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/>
+                    </svg>
+                </a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main id="main-content">
+    {% if messages %}
+        <div class="container messages-container">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}" role="status">
+                    <svg class="alert-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                        <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M10 6v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="10" cy="14" r="0.9" fill="currentColor"/>
+                    </svg>
+                    <span>{{ message }}</span>
+                    <button type="button" class="alert-close" aria-label="Dismiss message">
+                        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                            <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <a href="{% url 'djangoapp:home' %}" class="brand footer-brand-logo" aria-label="HOMEFIX home">
+            <svg class="brand-icon" viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 15 16 5l12 10"/>
+                <path d="M8 14v13h16V14"/>
+                <path d="M13 27v-8h6v8"/>
+            </svg>
+            <span class="brand-name">HOME<span>FIX</span></span>
+        </a>
+        <p class="footer-copy">© 2026 HOMEFIX. Made by Ann Maria Anil — 2648012.</p>
+    </div>
+</footer>
+
+{% if user.is_authenticated and not site_info_acknowledged %}
+<div id="site-info-note" class="site-info-note" role="status" aria-label="Cookies and session information">
+    <span><strong>Cookies &amp; session:</strong> A cookie remembers your recently viewed services. A session keeps you logged in.</span>
+    <form method="post" action="{% url 'djangoapp:dismiss_site_info' %}" class="site-info-note__form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit" class="site-info-note__dismiss" aria-label="Dismiss cookies and session information">&times;</button>
+    </form>
+</div>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+{% extends 'djangoapp/base.html' %}
+
+{% block title %}Booking Summary | HOMEFIX{% endblock %}
+
+{% block content %}
+
+<section class="section section--receipt">
+    <div class="container receipt-container">
+
+        <header class="receipt-intro">
+            <h1>Booking Details</h1>
+            <p>Review your service and appointment information.</p>
+            {% if waiting_for_worker %}<p>A worker will be assigned soon.</p>{% endif %}
+            <span class="receipt-status badge status-{{ booking.status }}"
+                  aria-label="Booking status: {{ booking.get_status_display }}">
+                {{ booking.get_status_display }}
+            </span>
+        </header>
+
+        <article class="receipt-panel panel">
+
+            <div class="receipt-reference">
+                <span>Booking Reference</span>
+                <strong class="num">{{ booking.booking_id }}</strong>
+            </div>
+
+            <div class="receipt-service">
+                {% if booking.service.image %}
+                    <img src="{{ booking.service.image.url }}"
+                         alt="{{ booking.service.name }}"
+                         class="receipt-service__image">
+                {% else %}
+                    <div class="receipt-service__image receipt-service__image--placeholder" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="28" height="28">
+                            <path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5.5 10.3V20h13v-9.7M9.5 20v-5.5h5V20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                {% endif %}
+
+                <div class="receipt-service__copy">
+                    <span class="receipt-service__category">{{ booking.service.category.name }}</span>
+                    <h2>{{ booking.service.name }}</h2>
+                    <strong class="receipt-service__price num">₹{{ booking.service.price }}</strong>
+                </div>
+            </div>
+
+            <dl class="receipt-details">
+                <div class="receipt-detail">
+                    <dt>Customer</dt>
+                    <dd>
+                        {{ booking.customer.get_full_name|default:booking.customer.username }}
+                        <small class="record-id">{{ booking.customer.user_id }}</small>
+                    </dd>
+                </div>
+
+                <div class="receipt-detail">
+                    <dt>Service</dt>
+                    <dd>
+                        {{ booking.service.name }}
+                        <small class="record-id">{{ booking.service.service_id }}</small>
+                    </dd>
+                </div>
+
+                <div class="receipt-detail">
+                    <dt>Category</dt>
+                    <dd>
+                        {{ booking.service.category.name }}
+                        <small class="record-id">{{ booking.service.category.category_id }}</small>
+                    </dd>
+                </div>
+
+                <div class="receipt-detail">
+                    <dt>Service Price</dt>
+                    <dd class="num">₹{{ booking.service.price }}</dd>
+                </div>
+
+                <div class="receipt-detail">
+                    <dt>Preferred Date</dt>
+                    <dd>{{ booking.booking_date|date:"d M Y" }}</dd>
+                </div>
+
+                <div class="receipt-detail">
+                    <dt>Preferred Time</dt>
+                    <dd>{{ booking.booking_time|time:"h:i A" }}</dd>
+                </div>
+
+                <div class="receipt-detail">
+                    <dt>Contact Number</dt>
+                    <dd class="num">{{ booking.phone }}</dd>
+                </div>
+
+                <div class="receipt-detail">
+                    <dt>Status</dt>
+                    <dd>
+                        <span class="badge status-{{ booking.status }}">
+                            {{ booking.get_status_display }}
+                        </span>
+                    </dd>
+                </div>
+
+                <div class="receipt-detail receipt-detail--wide">
+                    <dt>Service Address</dt>
+                    <dd>{{ booking.address }}</dd>
+                </div>
+
+                {% if booking.description %}
+                    <div class="receipt-detail receipt-detail--wide">
+                        <dt>Additional Details</dt>
+                        <dd>{{ booking.description }}</dd>
+                    </div>
+                {% endif %}
+            </dl>
+
+            <div class="receipt-actions">
+                <a href="{% url 'djangoapp:my_bookings' %}" class="btn btn-primary">
+                    View My Bookings
+                </a>
+                <a href="{% url 'djangoapp:dashboard' %}" class="btn btn-outline">
+                    Back to Dashboard
+                </a>
+            </div>
+        </article>
+    </div>
+</section>
+
+{% endblock %}

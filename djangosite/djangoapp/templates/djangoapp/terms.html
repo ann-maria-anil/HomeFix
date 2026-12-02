@@ -1,0 +1,36 @@
+{% extends 'djangoapp/base.html' %}
+
+{% block title %}Terms of Service | HOMEFIX{% endblock %}
+
+{% block content %}
+<section class="section inner-page">
+    <div class="container narrow-content">
+        <h1>Terms of Service</h1>
+        <p class="lead">Please read these terms before using the HOMEFIX website and its booking services.</p>
+
+        <h2>1. Use of this website</h2>
+        <p>
+            HOMEFIX provides information about home services and lets registered users submit service
+            requests. You agree to provide accurate contact and address details when making a booking.
+        </p>
+
+        <h2>2. Bookings and pricing</h2>
+        <p>
+            Prices displayed on this website are indicative. A booking is a request until it is confirmed
+            by our team. We may reschedule a request where a service professional is unavailable.
+        </p>
+
+        <h2>3. Accounts</h2>
+        <p>
+            You are responsible for keeping your account credentials confidential and for activity that
+            occurs under your account. Contact us if you believe your account has been misused.
+        </p>
+
+        <h2>4. Contact</h2>
+        <p>
+            Questions about these terms can be sent through the
+            <a href="{% url 'djangoapp:contact' %}">Contact page</a>.
+        </p>
+    </div>
+</section>
+{% endblock %}

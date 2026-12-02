@@ -1,0 +1,171 @@
+{% extends 'djangoapp/base.html' %}
+
+{% block title %}{{ service.name }} | HOMEFIX{% endblock %}
+
+{% block content %}
+
+<section class="page-banner page-banner--slim page-banner--detail">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'djangoapp:home' %}">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="{% url 'djangoapp:services' %}">Services</a>
+            <span aria-hidden="true">/</span>
+            <span>{{ service.category.name }}</span>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ service.name }}</span>
+        </nav>
+    </div>
+</section>
+
+<section class="section section--tight section--detail-page">
+    <div class="container detail-layout">
+
+        <div class="detail-primary panel">
+            {% if service.image %}
+                <img src="{{ service.image.url }}"
+                     alt="{{ service.name }}"
+                     class="detail-image">
+            {% else %}
+                <div class="detail-image detail-image--placeholder" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="48" height="48">
+                        <path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5.5 10.3V20h13v-9.7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Service image coming soon</span>
+                </div>
+            {% endif %}
+
+            <div class="detail-body">
+                <div class="detail-title-row">
+                    <div>
+                        <h1>{{ service.name }}</h1>
+                    </div>
+
+                    <form method="post" action="{% url 'djangoapp:toggle_favorite' service.service_id %}" class="fav-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <button type="submit" class="fav-button fav-button--large" data-favorited="{% if service.service_id in user_favorite_ids %}true{% else %}false{% endif %}" aria-label="{% if service.service_id in user_favorite_ids %}Remove from saved services{% else %}Save service{% endif %}" aria-pressed="{% if service.service_id in user_favorite_ids %}true{% else %}false{% endif %}">
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                                <path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="detail-meta-row">
+                    {% if service.is_available %}
+                        <span class="badge badge-success">Available to book</span>
+                    {% else %}
+                        <span class="badge badge-muted">Currently unavailable</span>
+                    {% endif %}
+                    <span class="detail-meta-item">ID: {{ service.service_id }}</span>
+                    <span class="detail-meta-item">
+                        <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+                            <circle cx="10" cy="10" r="7.3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                            <path d="M10 6v4.3l3 1.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                        </svg>
+                        {{ service.duration }} minutes
+                    </span>
+                </div>
+
+                <div class="detail-description">
+                    <h2>About this service</h2>
+                    <p>{{ service.description }}</p>
+                </div>
+            </div>
+        </div>
+
+        <aside class="detail-aside">
+            <div class="booking-panel panel">
+                <div class="booking-price">
+                    <strong class="num">₹{{ service.price }}</strong>
+                    <span>per service</span>
+                </div>
+
+                <dl class="booking-facts">
+                    <div>
+                        <dt>Duration</dt>
+                        <dd>{{ service.duration }} minutes</dd>
+                    </div>
+                    <div>
+                        <dt>Category</dt>
+                        <dd>{{ service.category.name }}</dd>
+                    </div>
+                    <div>
+                        <dt>Availability</dt>
+                        <dd>{% if service.is_available %}Accepting bookings{% else %}Temporarily closed{% endif %}</dd>
+                    </div>
+                </dl>
+
+                <a href="{% url 'djangoapp:book_service' %}?service={{ service.service_id }}" class="btn btn-primary btn-full">
+                    Book this service
+                </a>
+                <a href="{% url 'djangoapp:services' %}" class="btn btn-outline btn-full">
+                    Browse other services
+                </a>
+
+                <p class="booking-panel__note">
+                    You will choose your preferred date and time on the next step.
+                </p>
+            </div>
+        </aside>
+
+    </div>
+</section>
+
+{% if related %}
+<section class="section section--related-services">
+    <div class="container">
+        <div class="section-heading section-heading--row">
+            <div>
+                <h2>Related services</h2>
+            </div>
+            <a href="{% url 'djangoapp:services' %}" class="text-link">View all services</a>
+        </div>
+
+        <div class="service-grid">
+            {% for service in related %}
+                <article class="service-card card">
+                    {% if service.image %}
+                        <img src="{{ service.image.url }}" alt="{{ service.name }}" class="service-image">
+                    {% else %}
+                        <div class="service-placeholder" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="34" height="34">
+                                <path d="M3 11.2 12 4l9 7.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5.5 10.3V20h13v-9.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    {% endif %}
+
+                    <form method="post" action="{% url 'djangoapp:toggle_favorite' service.service_id %}" class="fav-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <button type="submit" class="fav-button" data-favorited="{% if service.service_id in user_favorite_ids %}true{% else %}false{% endif %}" aria-label="{% if service.service_id in user_favorite_ids %}Remove from saved services{% else %}Save service{% endif %}" aria-pressed="{% if service.service_id in user_favorite_ids %}true{% else %}false{% endif %}">
+                            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                                <path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <div class="service-card-content">
+                        <span class="service-category">{{ service.category.name }}</span>
+                        <h3>{{ service.name }}</h3>
+                        <p>{{ service.description|truncatewords:16 }}</p>
+                        <div class="service-card-bottom">
+                            <strong class="num">₹{{ service.price }}</strong>
+                            <a href="{% url 'djangoapp:services' %}" class="text-link card-utility-link">All services</a>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'djangoapp:book_service' %}?service={{ service.service_id }}" class="service-card__link">
+                        <span class="sr-only">Book {{ service.name }}</span>
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

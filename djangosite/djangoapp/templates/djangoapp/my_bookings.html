@@ -1,0 +1,109 @@
+{% extends 'djangoapp/account_base.html' %}
+
+{% block title %}My Bookings | HOMEFIX{% endblock %}
+
+{% block account_content %}
+<div class="hf-account-page hf-account-page--bookings">
+
+    <header class="hf-account-page__head">
+        <div>
+            <h1 class="hf-account-title">My Bookings</h1>
+            <p class="hf-account-page__description">View and manage your service requests.</p>
+        </div>
+
+        <a href="{% url 'djangoapp:book_service' %}" class="btn btn-primary hf-btn hf-btn--primary">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none"
+                 stroke="currentColor" stroke-width="1.6"
+                 stroke-linecap="round" aria-hidden="true">
+                <path d="M8 3v10M3 8h10"/>
+            </svg>
+            New Booking
+        </a>
+    </header>
+
+    <section class="hf-panel hf-bookings-panel">
+        <div class="hf-panel__head">
+            <div>
+                <h2 id="booking-history-heading">Booking History</h2>
+                <p>Check your appointments, assigned workers and booking statuses.</p>
+            </div>
+        </div>
+
+        <div class="hf-bookings-table-wrap" role="region" aria-labelledby="booking-history-heading" tabindex="0">
+            <table class="hf-bookings-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Booking ID</th>
+                        <th scope="col">Service</th>
+                        <th scope="col">Booking date</th>
+                        <th scope="col">Time</th>
+                        <th scope="col">Amount</th>
+                        <th scope="col">Worker</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for booking in bookings %}
+                        <tr>
+                            <td class="num">{{ booking.booking_id }}</td>
+                            <td>
+                                <strong>{{ booking.service.name }}</strong>
+                                <small class="record-id">{{ booking.service.service_id }}</small>
+                            </td>
+                            <td>{{ booking.booking_date|date:"d M Y" }}</td>
+                            <td class="num">{{ booking.booking_time|time:"h:i A" }}</td>
+                            <td class="num">₹{{ booking.service.price }}</td>
+                            <td>
+                                {% if booking.assigned_worker %}
+                                    <span class="booking-worker">{{ booking.assigned_worker.name }}</span>
+                                {% else %}
+                                    <span class="table-subtext">To be assigned</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="status-badge badge status-{{ booking.status }}">
+                                    {{ booking.get_status_display }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="hf-booking-actions">
+                                    <a href="{% url 'djangoapp:booking_summary' booking.booking_id %}"
+                                       class="hf-booking-action hf-booking-action--primary">View</a>
+
+                                    {% if booking.document %}
+                                        <a href="{% url 'djangoapp:download_booking_document' booking.booking_id %}"
+                                           class="hf-booking-action">Download</a>
+                                    {% endif %}
+
+                                    {% if booking.status == 'pending' %}
+                                        <a href="{% url 'djangoapp:edit_booking' booking.booking_id %}"
+                                           class="hf-booking-action" aria-label="Edit booking {{ booking.booking_id }}">Edit</a>
+
+                                        <form method="POST"
+                                              action="{% url 'djangoapp:delete_booking' booking.booking_id %}"
+                                              class="inline-form hf-inline-form delete-booking-form">
+                                            {% csrf_token %}
+                                            <button type="submit" class="hf-booking-action hf-booking-action--danger" aria-label="Delete booking {{ booking.booking_id }}">Delete</button>
+                                        </form>
+
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="8" class="hf-empty">
+                                You have no bookings yet.
+                                <a href="{% url 'djangoapp:services' %}" class="hf-text-link">Explore services</a>.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,267 @@
+/* Shared finishing touches using the existing HOMEFIX palette and layouts. */
+.primary-nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+:is(.btn, .hf-booking-action, .header-auth-link, .header-book, .category-sidebar__link):focus-visible,
+.hf-bookings-table-wrap:focus-visible {
+  outline: 2px solid var(--hf-focus);
+  outline-offset: 3px;
+}
+
+:is(.btn, .hf-booking-action):not(:disabled) {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.messages-container .alert {
+  border-inline-start: 3px solid currentColor;
+  border-radius: var(--hf-radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.hero .hero-panel h1 {
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.hero .hero-description {
+  max-inline-size: 36ch;
+  line-height: 1.6;
+}
+
+/* The existing carousel still browses by swipe or arrow; the card itself is a link. */
+.category-carousel {
+  --media-share: 65%;
+}
+
+.category-carousel .category-explore {
+  border-radius: var(--hf-radius-md);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.category-carousel .category-explore:focus-visible {
+  outline: 3px solid var(--hf-on-dark);
+  outline-offset: -5px;
+}
+
+.category-carousel .category-card__media {
+  background: var(--hf-canvas-deep);
+}
+
+.category-carousel .category-card__body {
+  justify-content: center;
+  gap: 4px;
+  padding: 12px clamp(12px, 2vw, 22px);
+}
+
+.category-card__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+
+.category-card__heading svg {
+  flex: none;
+  color: var(--hf-primary);
+  transition: transform 150ms ease;
+}
+
+.category-carousel .category-explore:focus-visible .category-card__heading h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+section.section--services-page .services-main__heading {
+  line-height: 1.1;
+}
+
+section.section--services-page .services-main .service-card {
+  border-radius: var(--hf-radius-md);
+}
+
+section.section--services-page .services-main .service-media {
+  border-radius: var(--hf-radius-sm) var(--hf-radius-sm) 0 0;
+}
+
+section.section--services-page .services-main .service-card-content {
+  padding: 14px clamp(12px, 1.6vw, 18px) 16px;
+}
+
+section.section--services-page .services-main .service-card h3 {
+  min-height: 2.5em;
+  margin-block-end: 4px;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.service-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 10px;
+  margin: 8px 0 12px;
+  color: var(--hf-muted);
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.service-card__facts strong {
+  color: var(--hf-primary);
+}
+
+.services-search:focus-within {
+  outline: 2px solid var(--hf-focus);
+  outline-offset: 2px;
+}
+
+.auth-section .auth-card__head {
+  margin-block-end: 18px;
+  padding-block-end: 14px;
+}
+
+.auth-section .auth-card h1 {
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.auth-section .form-error-summary {
+  border-inline-start: 3px solid var(--hf-danger-fg);
+}
+
+section.section--checkout .checkout-grid {
+  gap: clamp(18px, 3vw, 32px);
+}
+
+section.section--checkout :is(.checkout-section, .checkout-summary) {
+  border-radius: var(--hf-radius-md);
+}
+
+section.section--checkout .checkout-section__head h2,
+.hf-account .hf-panel__head h2,
+.hf-admin__main .content-card-heading h2 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.section--receipt .receipt-intro {
+  text-align: start;
+  margin-block-end: 18px;
+}
+
+.section--receipt .receipt-intro h1 {
+  font-size: clamp(1.9rem, 3.5vw, 2.65rem);
+  line-height: 1.12;
+}
+
+.hf-bookings-table-wrap,
+.hf-admin__main .table-responsive {
+  overscroll-behavior-inline: contain;
+}
+
+.hf-bookings-table {
+  min-width: 780px;
+}
+
+.hf-bookings-table :is(th, td) {
+  padding: 11px 12px;
+}
+
+.hf-bookings-table td:nth-child(3),
+.hf-bookings-table td:nth-child(6) .table-subtext {
+  white-space: nowrap;
+}
+
+.hf-bookings-table .booking-worker {
+  font-weight: 600;
+}
+
+:is(.hf-account, .hf-admin, .section--receipt) .status-badge,
+.section--receipt .receipt-status {
+  font-size: .775rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: nowrap;
+  padding: .35em .65em;
+}
+
+.hf-booking-actions {
+  gap: 6px;
+}
+
+.hf-booking-action {
+  min-height: 34px;
+}
+
+.hf-admin__main .booking-filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.booking-filter-field {
+  display: grid;
+  gap: 4px;
+}
+
+.booking-filter-form .text-link {
+  align-self: end;
+  padding-block: 7px;
+}
+
+.booking-filter-form label {
+  color: var(--hf-ink);
+  font-size: .85rem;
+  font-weight: 650;
+}
+
+section.section:has(.status-update-form) .booking-filter-form .status-select {
+  width: auto;
+  flex: 0 1 auto;
+}
+
+@media (hover: hover) {
+  .category-carousel:not(.is-dragging) .category-explore:hover .category-card__heading h3 {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .category-carousel:not(.is-dragging) .category-explore:hover .category-card__heading svg {
+    transform: translateX(3px);
+  }
+  .hf-bookings-table tbody tr:hover td,
+  .hf-admin__main .data-table tbody tr:hover td {
+    background: var(--hf-canvas);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero .hero-panel h1 { font-size: clamp(2.25rem, 8vw, 3.25rem); }
+  .hf-account .hf-account-page__head,
+  .hf-admin__main .content-card-heading { gap: 12px; }
+  section.section:has(.status-update-form) .booking-filter-form .btn-small { flex: 0 0 auto; }
+  .hf-booking-action { min-height: 38px; }
+}
+
+@media (max-width: 560px) {
+  .category-carousel .category-card__heading h3 { font-size: clamp(1.2rem, 5.6vw, 1.45rem); }
+  section.section--services-page .services-main .service-card h3 { min-height: 0; }
+  section.section--services-page .services-main .fav-button {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .hf-booking-action):not(:disabled) { transition: none; }
+  .category-card__heading svg { transition: none; }
+}

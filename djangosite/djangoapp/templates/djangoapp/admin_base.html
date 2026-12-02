@@ -1,0 +1,24 @@
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% comment %}
+  Shared custom-administrator shell. The global header and footer stay in
+  base.html. All custom admin pages use conventional Django links and forms.
+{% endcomment %}
+
+{% block content %}
+<div class="hf-admin">
+
+    <div class="hf-admin__shell">
+
+        <aside class="hf-account__sidebar hf-admin__sidebar" id="hf-admin-sidebar">
+            {% include 'djangoapp/includes/admin_sidebar.html' %}
+        </aside>
+
+        <section class="hf-admin__main" id="hf-admin-main">
+            {% block admin_content %}{% endblock %}
+        </section>
+
+    </div>
+</div>
+{% endblock %}

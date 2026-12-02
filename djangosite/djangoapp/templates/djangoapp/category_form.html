@@ -1,0 +1,36 @@
+{% extends 'djangoapp/admin_base.html' %}
+
+{% block title %}{{ page_title }} | HOMEFIX{% endblock %}
+
+{% block admin_content %}
+
+<section class="page-banner">
+    <div class="container">
+        <h1>{{ page_title }}</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container narrow-content">
+        <div class="panel form-panel">
+            <form method="POST" enctype="multipart/form-data" class="styled-form">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="form-group">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                            <span class="field-error">{{ field.errors|striptags }}</span>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Category</button>
+                    <a href="{% url 'djangoapp:admin_categories' %}" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

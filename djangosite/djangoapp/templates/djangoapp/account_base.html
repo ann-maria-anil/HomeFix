@@ -1,0 +1,26 @@
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% comment %}
+  Shared customer account shell. The global header and footer stay in base.html.
+  Dashboard, My Bookings and My Profile use ordinary Django page navigation.
+{% endcomment %}
+
+{% block content %}
+{% with account_section=request.resolver_match.url_name %}
+<div class="hf-account">
+
+    <div class="hf-account__shell">
+
+        <aside class="hf-account__sidebar" id="hf-account-sidebar">
+            {% include 'djangoapp/includes/account_sidebar.html' with account_section=account_section %}
+        </aside>
+
+        <section class="hf-account__main" id="hf-account-main">
+            {% block account_content %}{% endblock %}
+        </section>
+
+    </div>
+</div>
+{% endwith %}
+{% endblock %}

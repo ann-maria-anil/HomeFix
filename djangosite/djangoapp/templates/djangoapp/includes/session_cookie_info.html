@@ -1,0 +1,22 @@
+<div class="session-cookie-info">
+    <h4>Session &amp; Cookie Info</h4>
+    <dl class="hf-account-session__list">
+        <dt>Login</dt>
+        <dd>{{ user.username }} ({{ user.role|default:"user" }})</dd>
+
+        <dt>Login time</dt>
+        <dd>{{ session_login_time|date:"d M Y, H:i"|default:"Just now" }}</dd>
+
+        <dt>Pages visited</dt>
+        <dd>{{ session_visits }}</dd>
+
+        <dt>Session ID</dt>
+        <dd>{{ session_key_short|default:"none" }}…</dd>
+
+        <dt>Recent cookie</dt>
+        <dd>{{ recent_cookie_count }}/{{ recent_cookie_max_items }} services · {{ recent_cookie_days }} days</dd>
+
+        <dt>Cookie IDs</dt>
+        <dd>{{ recent_cookie_raw|default:"none" }}</dd>
+    </dl>
+</div>

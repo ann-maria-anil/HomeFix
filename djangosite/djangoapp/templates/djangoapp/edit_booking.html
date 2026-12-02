@@ -1,0 +1,117 @@
+{% extends 'djangoapp/base.html' %}
+
+{% block title %}Edit Booking | HOMEFIX{% endblock %}
+
+{% block content %}
+
+<section class="page-banner page-banner--customer">
+    <div class="container">
+        <h1>Edit Booking {{ booking.booking_id }}</h1>
+        <p>Update your booking details below.</p>
+    </div>
+</section>
+
+<section class="section section--customer">
+    <div class="container narrow-container">
+        <div class="form-card panel">
+
+            <div class="form-note">
+                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7.3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M10 9v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    <circle cx="10" cy="6.3" r="0.9" fill="currentColor"/>
+                </svg>
+                <span>You can edit a booking while its status is pending.</span>
+            </div>
+
+            <form method="POST" class="main-form" id="editBookingForm" enctype="multipart/form-data"
+                  data-original-date="{{ booking.booking_date|date:'Y-m-d' }}"
+                  data-original-time="{{ form.original_booking_time }}">
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                {% for field in form %}
+                    {% if field.name == "booking_time" %}
+                        <div class="form-group form-field">
+                            <fieldset class="slot-fieldset{% if field.errors %} slot-fieldset--error{% endif %}">
+                                <legend>{{ field.label }}</legend>
+                                <p class="help-text slot-fieldset__help" id="slot-help-{{ field.auto_id }}">Choose a preferred appointment start time. Availability is confirmed by our team. Select a date first to disable elapsed times for today.</p>
+                                <div class="slot-picker" role="radiogroup" aria-label="Preferred appointment start time" aria-describedby="slot-help-{{ field.auto_id }}">
+                                    <div class="slot-group">
+                                        <p class="slot-group__title">Morning</p>
+                                        <div class="slot-group__options">
+                                            {% for radio in field %}
+                                                {% if radio.data.value == "09:00" or radio.data.value == "10:00" or radio.data.value == "11:00" %}
+                                                    <div class="slot-option">{{ radio.tag }}<label for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label></div>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="slot-group">
+                                        <p class="slot-group__title">Afternoon</p>
+                                        <div class="slot-group__options">
+                                            {% for radio in field %}
+                                                {% if radio.data.value == "12:00" or radio.data.value == "13:00" or radio.data.value == "14:00" or radio.data.value == "15:00" or radio.data.value == "16:00" %}
+                                                    <div class="slot-option">{{ radio.tag }}<label for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label></div>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="slot-group">
+                                        <p class="slot-group__title">Evening</p>
+                                        <div class="slot-group__options">
+                                            {% for radio in field %}
+                                                {% if radio.data.value == "17:00" or radio.data.value == "18:00" %}
+                                                    <div class="slot-option">{{ radio.tag }}<label for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label></div>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    {% with ot=form.original_booking_time %}
+                                    {% if ot and ot != "09:00" and ot != "10:00" and ot != "11:00" and ot != "12:00" and ot != "13:00" and ot != "14:00" and ot != "15:00" and ot != "16:00" and ot != "17:00" and ot != "18:00" %}
+                                    <div class="slot-group slot-group--legacy">
+                                        <p class="slot-group__title">Original time</p>
+                                        <div class="slot-group__options">
+                                            {% for radio in field %}
+                                                {% if radio.data.value == ot %}
+                                                    <div class="slot-option">{{ radio.tag }}<label for="{{ radio.id_for_label }}">{{ radio.choice_label }} (existing)</label></div>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                    {% endwith %}
+                                </div>
+                                {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+                                {{ field.errors }}
+                            </fieldset>
+                        </div>
+                    {% else %}
+                        <div class="form-group form-field">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.help_text %}
+                                <small class="help-text">{{ field.help_text }}</small>
+                            {% endif %}
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'djangoapp:my_bookings' %}" class="back-link">
+                    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                        <path d="M13 8H4m3.5-3.5L4 8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Back to My Bookings
+                </a>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

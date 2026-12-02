@@ -1,0 +1,72 @@
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% block title %}Sign In | HOMEFIX{% endblock %}
+
+{% block content %}
+
+<section class="auth-section auth-section--login">
+    <div class="auth-shell">
+        <div class="auth-visual">
+            <img src="{% static 'djangoapp/images/hero-living-room.jpg' %}" alt="" aria-hidden="true">
+        </div>
+
+        <div class="auth-card panel">
+            <div class="auth-card__head">
+                <h1>Sign in to HOMEFIX</h1>
+                <p class="form-intro">Access your bookings and saved services.</p>
+            </div>
+
+            <form method="POST" class="main-form" novalidate>
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+                {% if error_messages %}
+                    <div class="form-error-summary" id="loginErrorSummary" role="alert" aria-live="polite" tabindex="-1">
+                        <h2>{{ error_heading }}</h2>
+                        <ul>
+                            {% for message in error_messages %}
+                                <li>{{ message }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+
+                <div class="form-group form-field">
+                    <label for="{{ form.username.id_for_label }}">Username</label>
+                    {{ form.username }}
+                    <div class="field-errors" id="error_username">{{ form.username.errors }}</div>
+                </div>
+
+                <div class="form-group form-field">
+                    <label for="{{ form.password.id_for_label }}">Password</label>
+                    <div class="password-wrapper">
+                        {{ form.password }}
+                        <button type="button" class="password-toggle"
+                                data-password-target="{{ form.password.id_for_label }}" aria-label="Show password" aria-pressed="false">
+                            <svg class="password-toggle__icon" viewBox="0 0 24 24" width="18" height="18"
+                                 fill="none" stroke="currentColor" stroke-width="1.7"
+                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            <span class="password-toggle__label" aria-hidden="true">Show</span>
+                        </button>
+                    </div>
+                    <div class="field-errors" id="error_password">{{ form.password.errors }}</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    Sign In
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="{% url 'djangoapp:signup' %}?next={{ request.GET.next|urlencode }}">Create an account</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% block title %}About Us | HOMEFIX{% endblock %}
+
+{% block content %}
+
+<section class="hf-cinematic hf-cinematic--about">
+    <div class="hf-cinematic__media" aria-hidden="true">
+        <img src="{% static 'djangoapp/images/testimonial-interior.jpg' %}"
+             alt=""
+             fetchpriority="high">
+    </div>
+    <div class="hf-cinematic__scrim" aria-hidden="true"></div>
+
+    <div class="hf-cinematic__inner">
+        <div class="hf-cinematic__panel hf-cinematic__panel--left">
+            <h2>Home care, made simpler.</h2>
+            <p>
+                HOMEFIX brings everyday home services together in one place. From
+                cleaning and essential repairs to personal care, discover the
+                services you need, request bookings and manage your appointments
+                through a single platform.
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

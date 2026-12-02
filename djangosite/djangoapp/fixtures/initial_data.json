@@ -1,0 +1,323 @@
+[
+  {
+    "model": "djangoapp.servicecategory",
+    "pk": "CAT1",
+    "fields": {
+      "name": "Deep Cleaning",
+      "description": "Bathroom, full home and kitchen deep cleaning."
+    }
+  },
+  {
+    "model": "djangoapp.servicecategory",
+    "pk": "CAT2",
+    "fields": {
+      "name": "Plumbing",
+      "description": "Bathroom, kitchen and general plumbing repairs."
+    }
+  },
+  {
+    "model": "djangoapp.servicecategory",
+    "pk": "CAT3",
+    "fields": {
+      "name": "Electrical Services",
+      "description": "Wiring, AC and home appliance repairs."
+    }
+  },
+  {
+    "model": "djangoapp.servicecategory",
+    "pk": "CAT4",
+    "fields": {
+      "name": "Painting and Carpet",
+      "description": "Wall painting, furniture assembly and carpet cleaning."
+    }
+  },
+  {
+    "model": "djangoapp.servicecategory",
+    "pk": "CAT5",
+    "fields": {
+      "name": "Salon and Spa",
+      "description": "Facial, massage, saree drape and hairdressing at home."
+    }
+  },
+  {
+    "model": "djangoapp.servicecategory",
+    "pk": "CAT6",
+    "fields": {
+      "name": "Instant Help",
+      "description": "Quick sweep and mop help for your home."
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S1",
+    "fields": {
+      "category": "CAT1",
+      "name": "Bathroom Deep Cleaning",
+      "description": "Deep cleaning of tiles, fittings and bathroom floors.",
+      "price": "799.00",
+      "duration": 90,
+      "image": "services/bathroom-cleaning.jpg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S2",
+    "fields": {
+      "category": "CAT1",
+      "name": "Full Home Cleaning",
+      "description": "Complete cleaning of all rooms, kitchen and bathrooms.",
+      "price": "999.00",
+      "duration": 180,
+      "image": "services/home-cleaning.jpg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S3",
+    "fields": {
+      "category": "CAT1",
+      "name": "Kitchen Deep Cleaning",
+      "description": "Degreasing and cleaning of kitchen slabs, sink and cabinets.",
+      "price": "899.00",
+      "duration": 120,
+      "image": "services/kitchen-deep-cleaning.png",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S4",
+    "fields": {
+      "category": "CAT2",
+      "name": "Bathroom Plumbing",
+      "description": "Leak fixes, tap and shower repairs in the bathroom.",
+      "price": "799.00",
+      "duration": 70,
+      "image": "services/bathroom-plumbing.jpg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S5",
+    "fields": {
+      "category": "CAT2",
+      "name": "Kitchen Plumbing",
+      "description": "Sink, tap and pipe repairs in the kitchen.",
+      "price": "749.00",
+      "duration": 60,
+      "image": "services/kitchen-plumbing.png",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S6",
+    "fields": {
+      "category": "CAT2",
+      "name": "Other Plumbing",
+      "description": "General pipe, tap and drain repairs anywhere at home.",
+      "price": "599.00",
+      "duration": 60,
+      "image": "services/other-plumbing.png",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S7",
+    "fields": {
+      "category": "CAT3",
+      "name": "Electrical Wiring Repair",
+      "description": "Safe repair of faulty wiring, switches and lights.",
+      "price": "699.00",
+      "duration": 90,
+      "image": "services/electrical-repair.jpg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S8",
+    "fields": {
+      "category": "CAT3",
+      "name": "AC Repair",
+      "description": "Servicing and repair of split and window air conditioners.",
+      "price": "999.00",
+      "duration": 90,
+      "image": "services/ac-repair.png",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S9",
+    "fields": {
+      "category": "CAT3",
+      "name": "Washing Machine Repair",
+      "description": "Drainage, spin and motor problem checks and repair.",
+      "price": "599.00",
+      "duration": 60,
+      "image": "services/washing-machine-repair.png",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S10",
+    "fields": {
+      "category": "CAT3",
+      "name": "Microwave Repair",
+      "description": "Heating and control fault diagnosis and repair.",
+      "price": "549.00",
+      "duration": 60,
+      "image": "services/microwave-repair.png",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S11",
+    "fields": {
+      "category": "CAT3",
+      "name": "Refrigerator Repair",
+      "description": "Cooling and compressor issue diagnosis and repair.",
+      "price": "699.00",
+      "duration": 75,
+      "image": "services/refrigerator-repair.png",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S12",
+    "fields": {
+      "category": "CAT4",
+      "name": "Furniture Assembly",
+      "description": "Assembly of beds, wardrobes, tables and chairs.",
+      "price": "899.00",
+      "duration": 90,
+      "image": "services/furniture-assembly.jpg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S13",
+    "fields": {
+      "category": "CAT4",
+      "name": "Interior Wall Painting",
+      "description": "Fresh coat of paint for interior walls and ceilings.",
+      "price": "2999.00",
+      "duration": 229,
+      "image": "services/wall-painting.jpg",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S14",
+    "fields": {
+      "category": "CAT4",
+      "name": "Carpet Cleaning",
+      "description": "Shampoo and deep cleaning of carpets and rugs.",
+      "price": "1199.00",
+      "duration": 90,
+      "image": "services/carpet-cleaning.png",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S15",
+    "fields": {
+      "category": "CAT5",
+      "name": "Facial",
+      "description": "Cleaning, exfoliation and masking for a fresh look.",
+      "price": "1499.00",
+      "duration": 60,
+      "image": "services/facial.png",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S16",
+    "fields": {
+      "category": "CAT5",
+      "name": "Massage",
+      "description": "Relaxing full body massage by a trained therapist.",
+      "price": "1999.00",
+      "duration": 75,
+      "image": "services/massage.png",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S17",
+    "fields": {
+      "category": "CAT5",
+      "name": "Saree Drape",
+      "description": "Professional saree draping for events and functions.",
+      "price": "799.00",
+      "duration": 45,
+      "image": "services/saree-drape.png",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S18",
+    "fields": {
+      "category": "CAT5",
+      "name": "Hairdressing",
+      "description": "Hair cut, styling and blow dry at home.",
+      "price": "999.00",
+      "duration": 60,
+      "image": "services/hairdressing.png",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S19",
+    "fields": {
+      "category": "CAT6",
+      "name": "House Clean - Sweep + Mop",
+      "description": "Floor sweeping followed by mopping.",
+      "price": "399.00",
+      "duration": 45,
+      "image": "services/sweep-mop.png",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S20",
+    "fields": {
+      "category": "CAT6",
+      "name": "House Clean - Sweep Only",
+      "description": "Quick sweeping of floors and rooms.",
+      "price": "249.00",
+      "duration": 30,
+      "image": "services/sweep-only.png",
+      "is_available": true
+    }
+  },
+  {
+    "model": "djangoapp.service",
+    "pk": "S21",
+    "fields": {
+      "category": "CAT5",
+      "name": "Party makeup",
+      "description": "Quick, professional makeup for events and parties.",
+      "price": "300.00",
+      "duration": 45,
+      "image": "services/makeup-pic.png",
+      "is_available": true
+    }
+  }
+]

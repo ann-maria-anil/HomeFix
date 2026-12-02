@@ -1,0 +1,41 @@
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | HOMEFIX{% endblock %}
+
+{% block content %}
+
+<section class="hf-cinematic hf-cinematic--contact">
+    <div class="hf-cinematic__media" aria-hidden="true">
+        <img src="{% static 'djangoapp/images/how-it-works.jpg' %}"
+             alt=""
+             fetchpriority="high">
+    </div>
+    <div class="hf-cinematic__scrim" aria-hidden="true"></div>
+
+    <div class="hf-cinematic__inner">
+        <h1 class="hf-cinematic__title">Let's talk.</h1>
+
+        <div class="hf-cinematic__panel hf-cinematic__panel--right">
+            <h2>Get in touch.</h2>
+            <p>Have a question about our services or your booking?</p>
+
+            <dl class="hf-contact-details">
+                <div>
+                    <dt>Phone</dt>
+                    <dd><a href="tel:6778789987">6778789987</a></dd>
+                </div>
+                <div>
+                    <dt>Email</dt>
+                    <dd><a href="mailto:annmaria.anil@msds.christuniversity.in">annmaria.anil@msds.christuniversity.in</a></dd>
+                </div>
+                <div>
+                    <dt>Email</dt>
+                    <dd><a href="mailto:homefix@gmail.com">homefix@gmail.com</a></dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

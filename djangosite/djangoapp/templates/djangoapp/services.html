@@ -1,0 +1,142 @@
+{% extends 'djangoapp/base.html' %}
+{% load static %}
+
+{% block title %}Our Services | HOMEFIX{% endblock %}
+
+{% block content %}
+
+<section class="section section--services-page">
+    <div class="container services-container">
+
+        <div class="services-layout">
+
+            <nav class="category-sidebar" aria-label="Service categories">
+                <h2 class="category-sidebar__title">Categories</h2>
+                <a href="{% url 'djangoapp:services' %}{% if search_query %}?q={{ search_query|urlencode }}{% endif %}"
+                   class="category-sidebar__link{% if not selected_category_id %} is-active{% endif %}"
+                   {% if not selected_category_id %}aria-current="page"{% endif %}>
+                    All Categories
+                </a>
+                {% for category in categories %}
+                    <a href="{% url 'djangoapp:services' %}?category={{ category.category_id }}{% if search_query %}&amp;q={{ search_query|urlencode }}{% endif %}"
+                       class="category-sidebar__link{% if selected_category_id == category.category_id %} is-active{% endif %}"
+                       {% if selected_category_id == category.category_id %}aria-current="page"{% endif %}>
+                        {{ category.name }}
+                    </a>
+                {% endfor %}
+            </nav>
+
+            <div class="services-main">
+
+                <form id="serviceSearchForm" class="services-toolbar" method="get"
+                      action="{% url 'djangoapp:services' %}"
+                      data-service-search-form
+                      data-search-endpoint="{% url 'djangoapp:services_search' %}">
+                    <h1 class="services-main__heading">Our Services</h1>
+
+                    <div class="services-search">
+                        <label class="sr-only" for="serviceSearch">Search services</label>
+                        <button type="submit" class="services-search__icon-button" aria-label="Search services" title="Search services">
+                            <svg class="services-search__icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                                <circle cx="10.8" cy="10.8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                                <path d="m15.6 15.6 4.1 4.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                        <input type="search" id="serviceSearch" name="q"
+                               placeholder="Search services..."
+                               value="{{ search_query }}"
+                               autocomplete="off"
+                               spellcheck="false"
+                               data-service-search-input>
+                        <button type="button" class="services-search__clear" aria-label="Clear search"
+                                title="Clear search" data-service-search-clear
+                                {% if not search_query %}hidden{% endif %}>
+                            <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+                                <path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="filter-panel panel filter-panel--category-only">
+                        <div class="search-field form-field filter-panel__category">
+                            <label for="categoryFilter">Filter by category</label>
+                            <select id="categoryFilter" name="category" data-service-search-category>
+                                <option value="all"{% if not selected_category_id %} selected{% endif %}>All Categories</option>
+                                {% for category in categories %}
+                                    <option value="{{ category.category_id }}"
+                                            {% if selected_category_id == category.category_id %}selected{% endif %}>
+                                        {{ category.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <p class="sr-only" role="status" aria-live="polite" data-service-search-status></p>
+                </form>
+
+                <div class="services-divider" aria-hidden="true"></div>
+
+                <div id="serviceResults" data-service-results data-record-view-csrf="{{ csrf_token }}">
+                    {% include 'djangoapp/includes/service_results.html' %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if recent_services %}
+<section class="recent-section recent-section--bordered recent-section--services" id="recent-services">
+    <div class="container">
+        <div class="section-heading section-heading--row">
+            <div>
+                <h2>Recently viewed</h2>
+            </div>
+        </div>
+
+        <div class="recent-strip">
+            {% for service in recent_services %}
+                <article class="service-card card service-card--compact">
+                    {% if service.image %}
+                        <img src="{{ service.image.url }}" alt="{{ service.name }}" class="service-image">
+                    {% else %}
+                        <div class="service-placeholder" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="28" height="28">
+                                <path d="M3 11.2 12 4l12 7.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M5.5 10.3V20h13v-9.7M9.5 20v-5.5h5V20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    {% endif %}
+
+                    <form method="post" action="{% url 'djangoapp:toggle_favorite' service.service_id %}" class="fav-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <button type="submit" class="fav-button" data-favorited="{% if service.service_id in user_favorite_ids %}true{% else %}false{% endif %}" aria-label="{% if service.service_id in user_favorite_ids %}Remove from favourites{% else %}Add to favourites{% endif %}" aria-pressed="{% if service.service_id in user_favorite_ids %}true{% else %}false{% endif %}">
+                            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                                <path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <div class="service-card-content">
+                        <span class="service-category">{{ service.category.name }}</span>
+                        <h3>{{ service.name }}</h3>
+                        <small class="table-subtext">ID: {{ service.service_id }}</small>
+                        <div class="service-card-bottom">
+                            <strong class="num">₹{{ service.price }}</strong>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'djangoapp:service_detail' service.service_id %}" class="service-card__link">
+                        <span class="sr-only">View {{ service.name }}</span>
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<script src="{% static 'djangoapp/js/services-sidebar.js' %}?v=record-view-csrf" defer></script>
+
+{% endblock %}

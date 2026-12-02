@@ -1,0 +1,31 @@
+{% extends 'djangoapp/base.html' %}
+
+{% block title %}Privacy Policy | HOMEFIX{% endblock %}
+
+{% block content %}
+<section class="section inner-page">
+    <div class="container narrow-content">
+        <h1>Privacy Policy</h1>
+        <p class="lead">This policy explains what information HOMEFIX stores and why.</p>
+
+        <h2>Information we store</h2>
+        <p>
+            We store details you provide when you create an account, make a booking or send a message.
+            Session information is stored in our SQLite database so that you can stay signed in securely.
+        </p>
+
+        <h2>Cookies</h2>
+        <p>
+            Essential cookies keep your session and security tokens working. Optional preference cookies
+            remember services you have saved and recently viewed. You can choose which cookies to allow
+            using the preference banner shown when you first visit.
+        </p>
+
+        <h2>Your choices</h2>
+        <p>
+            You can update your profile details or remove bookings from your dashboard. For anything else,
+            use the <a href="{% url 'djangoapp:contact' %}">Contact page</a>.
+        </p>
+    </div>
+</section>
+{% endblock %}

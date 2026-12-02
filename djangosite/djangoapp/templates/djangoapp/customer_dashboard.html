@@ -1,0 +1,140 @@
+{% extends 'djangoapp/account_base.html' %}
+
+{% block title %}Customer Dashboard | HOMEFIX{% endblock %}
+
+{% block account_content %}
+<div class="hf-account-page hf-account-page--dashboard">
+
+    <header class="hf-account-page__head">
+        <div>
+            <h1 class="hf-account-title">
+                Welcome back, {{ user.get_full_name|default:user.username }}.
+            </h1>
+            <p class="hf-account-page__description">Manage your home service bookings from here.</p>
+        </div>
+
+        <a href="{% url 'djangoapp:book_service' %}" class="btn btn-primary hf-btn hf-btn--primary">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none"
+                 stroke="currentColor" stroke-width="1.6"
+                 stroke-linecap="round" aria-hidden="true">
+                <path d="M8 3v10M3 8h10"/>
+            </svg>
+            Book a Service
+        </a>
+    </header>
+
+    <section class="hf-stats" aria-label="Booking summary">
+
+        <article class="hf-stat hf-stat--total">
+            <div class="hf-stat__top">
+                <span class="hf-stat__label">Total Bookings</span>
+                <svg class="hf-stat__icon" viewBox="0 0 20 20" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="1.5"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4.5" y="3" width="11" height="14" rx="1.5"/>
+                    <path d="M7.5 7h5M7.5 10h5M7.5 13h3"/>
+                </svg>
+            </div>
+            <strong class="hf-stat__value num">{{ total_bookings }}</strong>
+        </article>
+
+        <article class="hf-stat hf-stat--pending">
+            <div class="hf-stat__top">
+                <span class="hf-stat__label">Pending</span>
+                <svg class="hf-stat__icon" viewBox="0 0 20 20" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="1.5"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7"/>
+                    <path d="M10 6v4.5l3 2"/>
+                </svg>
+            </div>
+            <strong class="hf-stat__value num">{{ pending_bookings }}</strong>
+        </article>
+
+        <article class="hf-stat hf-stat--confirmed">
+            <div class="hf-stat__top">
+                <span class="hf-stat__label">Confirmed</span>
+                <svg class="hf-stat__icon" viewBox="0 0 20 20" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="1.5"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7"/>
+                    <path d="M6.5 10.2 9 12.5l4.5-5"/>
+                </svg>
+            </div>
+            <strong class="hf-stat__value num">{{ confirmed_bookings }}</strong>
+        </article>
+
+        <article class="hf-stat hf-stat--completed">
+            <div class="hf-stat__top">
+                <span class="hf-stat__label">Completed</span>
+                <svg class="hf-stat__icon" viewBox="0 0 20 20" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="1.5"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 10.5 8 14.5 16 6"/>
+                    <path d="M4 5.5h5"/>
+                </svg>
+            </div>
+            <strong class="hf-stat__value num">{{ completed_bookings }}</strong>
+        </article>
+
+    </section>
+
+    <section class="hf-panel hf-recent">
+        <div class="hf-panel__head">
+            <div>
+                <h2>Recent Bookings</h2>
+                <p>Your latest service requests.</p>
+            </div>
+
+            <a href="{% url 'djangoapp:my_bookings' %}" class="hf-text-link">
+                View All
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none"
+                     stroke="currentColor" stroke-width="1.5"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="hf-table-scroll">
+            <table class="data-table table hf-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Booking Reference</th>
+                        <th scope="col">Service</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" class="num">Price</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for booking in recent_bookings %}
+                        <tr>
+                            <td class="num">{{ booking.booking_id }}</td>
+                            <td>
+                                <strong>{{ booking.service.name }}</strong>
+                                <small class="record-id">{{ booking.service.service_id }}</small>
+                            </td>
+                            <td>{{ booking.booking_date|date:"d M Y" }}</td>
+                            <td>
+                                <span class="status-badge badge status-{{ booking.status }}">
+                                    {{ booking.get_status_display }}
+                                </span>
+                            </td>
+                            <td class="num">₹{{ booking.service.price }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="empty-table">
+                                You have not made any bookings yet.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

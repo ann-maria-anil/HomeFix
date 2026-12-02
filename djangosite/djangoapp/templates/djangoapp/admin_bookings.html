@@ -1,0 +1,219 @@
+{% extends 'djangoapp/admin_base.html' %}
+
+{% block title %}Manage Bookings | HOMEFIX{% endblock %}
+
+{% block admin_content %}
+
+<section class="page-banner">
+    <div class="container">
+        <h1>Manage Bookings</h1>
+        <p>Review customer requests and update booking statuses.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="content-card panel">
+            <div class="content-card-heading">
+                <div>
+                    <h2>Bookings</h2>
+                    <p>Update the status of each booking.</p>
+                </div>
+                <form method="get" action="{% url 'djangoapp:admin_bookings' %}" class="status-update-form booking-filter-form" aria-label="Booking filters">
+                    <div class="booking-filter-field">
+                        <label for="booking-status-filter">Filter by status</label>
+                        <select id="booking-status-filter" name="status" class="status-select">
+                            <option value="">All statuses</option>
+                            {% for value, label in status_choices %}
+                                <option value="{{ value }}"{% if selected_status == value %} selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="booking-filter-field">
+                        <label for="booking-date-filter">Filter by date</label>
+                        <input id="booking-date-filter" name="date" type="date" class="status-select" value="{{ selected_date }}">
+                    </div>
+                    <button type="submit" class="btn btn-small btn-primary">Filter</button>
+                    {% if selected_status or selected_date %}
+                        <a class="text-link" href="{% url 'djangoapp:admin_bookings' %}">Clear filters</a>
+                    {% endif %}
+                </form>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table table admin-bookings-table">
+
+                    <thead>
+                        <tr>
+                            <th>Booking</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Schedule</th>
+                            <th>Current Status</th>
+                            <th>Update Status</th>
+                            <th scope="col">Worker</th>
+                            <th>Document</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for booking in bookings %}
+
+                            <tr>
+                                <td class="num">{{ booking.booking_id }}</td>
+
+                                <td>
+                                    <strong>{{ booking.customer.get_full_name|default:booking.customer.username }}</strong>
+                                    <small class="record-id">{{ booking.customer.user_id }}</small>
+                                    <small class="table-subtext">
+                                        {{ booking.phone }}
+                                    </small>
+                                </td>
+
+                                <td>
+                                    <strong>{{ booking.service.name }}</strong>
+                                    <small class="record-id">{{ booking.service.service_id }}</small>
+                                </td>
+
+                                <td>
+                                    {{ booking.booking_date|date:"d M Y" }}
+                                    <small class="table-subtext">
+                                        {{ booking.booking_time|time:"h:i A" }}
+                                    </small>
+                                </td>
+
+                                <td>
+                                    <span class="status-badge badge status-{{ booking.status }}">
+                                        {{ booking.get_status_display }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <form method="POST"
+                                          action="{% url 'djangoapp:update_booking_status' booking.booking_id %}"
+                                          class="status-update-form booking-status-update-form">
+
+                                        {% csrf_token %}
+                                        <input type="hidden" name="booking_filter" value="{{ selected_status }}">
+                                        <input type="hidden" name="booking_date_filter" value="{{ selected_date }}">
+
+                                        <select name="status" class="status-select">
+
+                                            <option value="pending"
+                                                {% if booking.status == 'pending' %}selected{% endif %}>
+                                                Pending
+                                            </option>
+
+                                            <option value="confirmed"
+                                                {% if booking.status == 'confirmed' %}selected{% endif %}>
+                                                Confirmed
+                                            </option>
+
+                                            <option value="in_progress"
+                                                {% if booking.status == 'in_progress' %}selected{% endif %}>
+                                                In Progress
+                                            </option>
+
+                                            <option value="completed"
+                                                {% if booking.status == 'completed' %}selected{% endif %}>
+                                                Completed
+                                            </option>
+
+                                            <option value="cancelled"
+                                                {% if booking.status == 'cancelled' %}selected{% endif %}>
+                                                Cancelled
+                                            </option>
+
+                                        </select>
+
+                                        <button type="submit" class="btn btn-small btn-primary">
+                                            Update
+                                        </button>
+
+                                    </form>
+                                </td>
+
+                                <td>
+                                    {% if booking.assigned_worker %}
+                                        <strong>{{ booking.assigned_worker.pk }} — {{ booking.assigned_worker.name }}</strong>
+                                    {% else %}
+                                        <span class="table-subtext">Unassigned</span>
+                                    {% endif %}
+                                    {% if booking.can_assign_worker %}
+                                         {% if booking.worker_choices or booking.assigned_worker_id %}
+                                            <form method="post"
+                                                  action="{% url 'djangoapp:assign_booking_worker' booking.booking_id %}"
+                                                  class="status-update-form worker-assignment-form">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="booking_filter" value="{{ selected_status }}">
+                                                <input type="hidden" name="booking_date_filter" value="{{ selected_date }}">
+                                                <select name="worker_id" class="status-select"
+                                                        aria-label="Worker for {{ booking.booking_id }}" required>
+                                                    <option value="" disabled{% if not booking.selected_worker_id %} selected{% endif %}>Choose worker</option>
+                                                    {% for worker, busy in booking.worker_choices %}
+                                                        <option value="{{ worker.pk }}"{% if busy %} disabled{% endif %}{% if worker.pk == booking.selected_worker_id %} selected{% endif %}>
+                                                            {{ worker.pk }} — {{ worker.name }}{% if busy %} (unavailable){% endif %}
+                                                        </option>
+                                                    {% endfor %}
+                                                    {% if booking.assigned_worker_id %}
+                                                        <option value="unassign">Remove assignment</option>
+                                                    {% endif %}
+                                                </select>
+                                                <button type="submit" class="btn btn-small btn-primary"{% if not booking.has_available_worker and not booking.assigned_worker_id %} disabled{% endif %}>Save</button>
+                                            </form>
+                                        {% endif %}
+                                        {% if not booking.has_available_worker and not booking.assigned_worker_id %}
+                                            <small class="table-subtext">A worker will be assigned soon.</small>
+                                        {% endif %}
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if booking.document %}
+                                        <a href="{% url 'djangoapp:download_booking_document' booking.booking_id %}"
+                                           class="text-link">
+                                            Download
+                                        </a>
+                                    {% else %}
+                                        <span class="table-subtext">
+                                            No document
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <form method="POST"
+                                          action="{% url 'djangoapp:admin_delete_booking' booking.booking_id %}"
+                                          class="inline-form">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="booking_filter" value="{{ selected_status }}">
+                                        <input type="hidden" name="booking_date_filter" value="{{ selected_date }}">
+                                        <button type="submit" class="text-button danger-text">Delete</button>
+                                    </form>
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="9" class="empty-table">
+                                    {% if selected_date %}No bookings match your filters.{% elif selected_status %}No bookings match this status.{% else %}No bookings available.{% endif %}
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

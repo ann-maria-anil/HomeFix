@@ -1,0 +1,116 @@
+{% extends 'djangoapp/admin_base.html' %}
+
+{% block title %}Admin Dashboard | HOMEFIX{% endblock %}
+
+{% block admin_content %}
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="dashboard-heading">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Monitor bookings, customers and services.</p>
+            </div>
+
+            <a href="{% url 'djangoapp:add_service' %}" class="btn btn-primary">
+                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                    <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                Add Service
+            </a>
+        </div>
+
+        <div class="dashboard-main">
+
+            <div class="stats-grid stats-grid-3">
+                <div class="stat-card stat">
+                    <span>Total Bookings</span>
+                    <strong class="num">{{ total_bookings }}</strong>
+                </div>
+
+                <div class="stat-card stat">
+                    <span>Pending</span>
+                    <strong class="num">{{ pending_bookings }}</strong>
+                </div>
+
+                <div class="stat-card stat">
+                    <span>Confirmed</span>
+                    <strong class="num">{{ confirmed_bookings }}</strong>
+                </div>
+
+                <div class="stat-card stat">
+                    <span>Completed</span>
+                    <strong class="num">{{ completed_bookings }}</strong>
+                </div>
+
+                <div class="stat-card stat">
+                    <span>Customers</span>
+                    <strong class="num">{{ total_customers }}</strong>
+                </div>
+
+                <div class="stat-card stat">
+                    <span>Services</span>
+                    <strong class="num">{{ total_services }}</strong>
+                </div>
+            </div>
+
+            <div class="content-card panel">
+                <div class="content-card-heading">
+                    <div>
+                        <h2>Recent Bookings</h2>
+                        <p>Latest customer booking activity.</p>
+                    </div>
+
+                    <a href="{% url 'djangoapp:admin_bookings' %}"
+                       class="text-link">View All</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table table">
+                        <thead>
+                            <tr>
+                                <th>Reference</th>
+                                <th>Customer</th>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for booking in recent_bookings %}
+                                <tr>
+                                    <td class="num">{{ booking.booking_id }}</td>
+                                    <td>
+                                        <strong>{{ booking.customer.get_full_name|default:booking.customer.username }}</strong>
+                                        <small class="record-id">{{ booking.customer.user_id }}</small>
+                                    </td>
+                                    <td>
+                                        <strong>{{ booking.service.name }}</strong>
+                                        <small class="record-id">{{ booking.service.service_id }}</small>
+                                    </td>
+                                    <td>{{ booking.booking_date|date:"d M Y" }}</td>
+                                    <td>
+                                        <span class="status-badge badge status-{{ booking.status }}">
+                                            {{ booking.get_status_display }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="5" class="empty-table">
+                                        No bookings have been submitted yet.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

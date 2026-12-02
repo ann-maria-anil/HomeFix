@@ -1,0 +1,121 @@
+{% extends 'djangoapp/account_base.html' %}
+
+{% block title %}My Profile | HOMEFIX{% endblock %}
+
+{% block account_content %}
+<div class="hf-account-page hf-account-page--profile">
+
+    <header class="hf-account-page__head">
+        <div>
+            <h1 class="hf-account-title">My Profile</h1>
+            <p class="hf-account-page__description">Manage your personal information and contact details.</p>
+        </div>
+    </header>
+
+    <form method="POST" enctype="multipart/form-data" class="hf-profile-settings-form" id="profileForm">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <div class="hf-profile-settings">
+            <aside class="hf-profile-identity-panel" aria-labelledby="profile-identity-title">
+                <div class="hf-profile-identity-panel__avatar-wrap">
+                    {% if user.profile_picture %}
+                        <img src="{{ user.profile_picture.url }}" alt="Current profile photograph" class="hf-profile-photo" id="profileImagePreview">
+                    {% else %}
+                        <div class="hf-profile-photo hf-profile-photo--initial" id="profileImagePreview" role="img" aria-label="Profile initials">
+                            {% if user.first_name %}{{ user.first_name|first|upper }}{% else %}{{ user.username|first|upper }}{% endif %}{% if user.last_name %}{{ user.last_name|first|upper }}{% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+                <h2 id="profile-identity-title" class="hf-profile-identity-panel__name">{{ user.get_full_name|default:user.username }}</h2>
+                <p class="hf-profile-identity-panel__label">Customer account · {{ user.user_id }}</p>
+                <p class="hf-profile-identity-panel__email">{{ user.email }}</p>
+
+                <div class="hf-profile-photo-controls">
+                    <label class="hf-profile-photo-controls__title" for="{{ form.profile_picture.id_for_label }}">Profile photograph</label>
+
+                    <div class="hf-profile-file-picker">
+                        <label for="{{ form.profile_picture.id_for_label }}" class="btn btn-outline hf-btn hf-profile-file-btn">Upload photograph</label>
+                        <span class="hf-profile-file-name" id="profile-file-name" aria-live="polite">{% if user.profile_picture %}Current photograph on file{% else %}No file selected{% endif %}</span>
+                        <div class="hf-profile-file-input-wrap">
+                            {{ form.profile_picture }}
+                        </div>
+                    </div>
+
+                    {% if user.profile_picture %}
+                        <a href="{% url 'djangoapp:download_profile_picture' %}" class="hf-text-link">Download current photograph</a>
+
+                        <label class="hf-profile-remove" for="{{ form.remove_profile_picture.id_for_label }}">
+                            {{ form.remove_profile_picture }}
+                            <span>Remove current photograph</span>
+                        </label>
+                        {% if form.remove_profile_picture.help_text %}
+                            <p class="hf-profile-remove__note">{{ form.remove_profile_picture.help_text }}</p>
+                        {% endif %}
+                    {% endif %}
+
+                    {{ form.profile_picture.errors }}
+                </div>
+            </aside>
+
+            <section class="hf-profile-personal panel" aria-labelledby="profile-personal-title">
+                <div class="hf-profile-personal__head">
+                    <h2 id="profile-personal-title">Personal information</h2>
+                    <p>Keep your contact details up to date for booking and communication.</p>
+                </div>
+
+                <div class="hf-profile-grid">
+                    {% for field in form %}
+                        {% if field.name != "profile_picture" and field.name != "remove_profile_picture" %}
+                            <div class="hf-field hf-field--{{ field.name }}{% if field.name == 'address' %} hf-field--full{% endif %}">
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.help_text %}<small class="help-text" id="hint_{{ field.name }}">{{ field.help_text }}</small>{% endif %}
+                                <div class="field-errors" id="error_{{ field.name }}">{{ field.errors }}</div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <div class="hf-profile-actions">
+                    <button type="submit" class="btn btn-primary hf-btn hf-btn--primary hf-profile-submit">Save Changes</button>
+                </div>
+            </section>
+        </div>
+    </form>
+
+    <section class="hf-recent-services hf-recent-services--profile">
+
+            <div class="hf-recent-services__head">
+                <h2>Recently viewed services</h2>
+                <p>Saved in a signed cookie for your account, so only your own history appears here.</p>
+            </div>
+
+            {% if recent_services %}
+                <div class="hf-recent-strip">
+                    {% for service in recent_services %}
+                        <article class="hf-service-card">
+                            {% if service.image %}
+                                <img src="{{ service.image.url }}"
+                                     alt="{{ service.name }}"
+                                     class="hf-service-card__image">
+                            {% endif %}
+                            <div class="hf-service-card__body">
+                                <span class="hf-service-card__category">{{ service.category.name }}</span>
+                                <h3>{{ service.name }}</h3>
+                                <strong class="num">₹{{ service.price }}</strong>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="hf-empty">
+                    <h3>Nothing viewed yet</h3>
+                    <p>Open any service to see it listed here.</p>
+                </div>
+            {% endif %}
+
+        </section>
+
+</div>
+{% endblock %}

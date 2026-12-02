@@ -1,0 +1,102 @@
+{% extends 'djangoapp/admin_base.html' %}
+
+{% block title %}Manage Services | HOMEFIX{% endblock %}
+
+{% block admin_content %}
+
+<section class="page-banner">
+    <div class="container">
+        <h1>Manage Services</h1>
+        <p>Add, update and remove services offered by HOMEFIX.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="content-card panel">
+            <div class="content-card-heading">
+                <div>
+                    <h2>Service Catalogue</h2>
+                    <p>Manage the services customers can browse and book.</p>
+                </div>
+
+                <a href="{% url 'djangoapp:add_service' %}" class="btn btn-primary">
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                        <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                    Add New Service
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table table">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Service</th>
+                            <th>Category</th>
+                            <th class="num">Price</th>
+                            <th class="num">Duration</th>
+                            <th>Availability</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for service in services %}
+                            <tr>
+                                <td class="num">{{ service.service_id }}</td>
+                                <td>
+                                    <strong>{{ service.name }}</strong>
+                                    <small class="record-id">{{ service.service_id }}</small>
+                                    <small class="table-subtext">
+                                        {{ service.description|truncatewords:8 }}
+                                    </small>
+                                </td>
+                                <td>
+                                    <strong>{{ service.category.name }}</strong>
+                                    <small class="record-id">{{ service.category.category_id }}</small>
+                                </td>
+                                <td class="num">₹{{ service.price }}</td>
+                                <td class="num">{{ service.duration }} min</td>
+                                <td>
+                                    {% if service.is_available %}
+                                        <span class="status-badge badge status-confirmed">Available</span>
+                                    {% else %}
+                                        <span class="status-badge badge status-cancelled">Unavailable</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="table-actions">
+                                        <a href="{% url 'djangoapp:edit_service' service.service_id %}"
+                                           class="text-link">Edit</a>
+
+                                        <form method="POST"
+                                              action="{% url 'djangoapp:delete_service' service.service_id %}"
+                                              class="inline-form delete-service-form">
+                                            {% csrf_token %}
+                                            <button type="submit"
+                                                    class="text-button danger-text">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="7" class="empty-table">
+                                    No services have been added.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
